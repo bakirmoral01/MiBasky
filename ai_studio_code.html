@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiBasky | Handcrafted Luxury Decorative Crafts & Gifts</title>
+    <meta name="description" content="MiBasky creates handcrafted decorative boxes, jewelry organizers, decoupage art pieces, customized gift items, and luxury handmade accessories.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-ivory': '#FCFBF9',
+                        'brand-gold': '#D4AF37',
+                        'brand-gold-light': '#E8CE85',
+                        'brand-blush': '#FDF5F6',
+                        'brand-beige': '#F5F5DC',
+                        'brand-dark': '#2C2C2C',
+                        'brand-gray': '#6B6B6B'
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Lato', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'zoom-slow': 'zoomSlow 20s linear infinite alternate',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        zoomSlow: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FCFBF9; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B5952F; }
+        
+        /* Utility Classes */
+        .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.4s ease forwards; }
+        .masonry-grid { column-count: 1; column-gap: 1rem; }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1rem; }
+    </style>
+</head>
+<body class="bg-brand-ivory text-brand-dark font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-dark text-brand-ivory text-xs text-center py-2 tracking-widest uppercase">
+        Complimentary Shipping on Custom Orders Over $150 | Handcrafted with Care
+    </div>
+
+    <!-- Navigation -->
+    <header class="glass fixed w-full z-50 top-8 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" class="text-brand-dark hover:text-brand-gold focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center justify-center cursor-pointer nav-link" data-target="home">
+                    <h1 class="font-serif text-3xl font-bold tracking-wider">MiBasky<span class="text-brand-gold">.</span></h1>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#" class="nav-link text-sm uppercase tracking-wider hover:text-brand-gold transition duration-300" data-target="home">Home</a>
+                    <a href="#" class="nav-link text-sm uppercase tracking-wider hover:text-brand-gold transition duration-300" data-target="shop">Shop</a>
+                    <a href="#" class="nav-link text-sm uppercase tracking-wider hover:text-brand-gold transition duration-300" data-target="custom">Custom Order</a>
+                    <a href="#" class="nav-link text-sm uppercase tracking-wider hover:text-brand-gold transition duration-300" data-target="about">Our Story</a>
+                    <a href="#" class="nav-link text-sm uppercase tracking-wider hover:text-brand-gold transition duration-300" data-target="contact">Contact</a>
+                </nav>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    <button class="hover:text-brand-gold transition duration-300 hidden sm:block"><i class="far fa-heart text-xl"></i></button>
+                    <button class="hover:text-brand-gold transition duration-300 relative">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span class="absolute -top-1 -right-2 bg-brand-gold text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1 shadow-lg">
+                <a href="#" class="nav-link block px-3 py-3 text-base font-medium text-brand-dark hover:bg-brand-blush" data-target="home">Home</a>
+                <a href="#" class="nav-link block px-3 py-3 text-base font-medium text-brand-dark hover:bg-brand-blush" data-target="shop">Shop Collection</a>
+                <a href="#" class="nav-link block px-3 py-3 text-base font-medium text-brand-dark hover:bg-brand-blush" data-target="custom">Custom Order</a>
+                <a href="#" class="nav-link block px-3 py-3 text-base font-medium text-brand-dark hover:bg-brand-blush" data-target="about">Our Story</a>
+                <a href="#" class="nav-link block px-3 py-3 text-base font-medium text-brand-dark hover:bg-brand-blush" data-target="contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow pt-28">
+
+        <!-- ==============================================
+             PAGE 1: HOMEPAGE
+        =============================================== -->
+        <section id="home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative h-[85vh] overflow-hidden bg-brand-dark">
+                <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=2000&auto=format&fit=crop" alt="Luxury Handcrafted Box" class="absolute inset-0 w-full h-full object-cover opacity-60 animate-zoom-slow">
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent to-brand-dark/40"></div>
+                
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                    <div class="animate-fade-in max-w-3xl glass p-8 md:p-12 rounded-sm border border-white/20">
+                        <span class="text-brand-gold uppercase tracking-[0.3em] text-xs font-bold mb-4 block">MiBasky Ateliers</span>
+                        <h2 class="text-4xl md:text-6xl font-serif text-brand-dark mb-6 leading-tight">Handcrafted Elegance,<br>Made to Be Remembered</h2>
+                        <p class="text-brand-dark/80 text-lg md:text-xl mb-8 font-light">Luxury handmade decorative pieces crafted to turn everyday moments into timeless memories.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <button class="nav-link bg-brand-gold hover:bg-brand-dark text-white px-8 py-4 uppercase tracking-widest text-sm transition-all duration-300" data-target="shop">Shop Collection</button>
+                            <button class="nav-link bg-transparent border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white px-8 py-4 uppercase tracking-widest text-sm transition-all duration-300" data-target="custom">Customize Yours</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating Decorative Element -->
+                <div class="absolute bottom-10 right-10 animate-float hidden lg:block opacity-80">
+                    <i class="fa-brands fa-pagelines text-5xl text-brand-gold"></i>
+                </div>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="bg-brand-blush py-6 border-b border-brand-gold/10">
+                <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center md:justify-between gap-6 text-sm uppercase tracking-wider text-brand-dark/80 font-medium">
+                    <div class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i> Handmade with precision</div>
+                    <div class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i> Customizable designs</div>
+                    <div class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i> Premium materials</div>
+                    <div class="flex items-center"><i class="fas fa-check text-brand-gold mr-2"></i> Secure global delivery</div>
+                </div>
+            </div>
+
+            <!-- Featured Collections -->
+            <div class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="font-serif text-3xl md:text-4xl mb-4">Curated Collections</h3>
+                    <div class="h-1 w-16 bg-brand-gold mx-auto"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Category 1 -->
+                    <div class="group relative h-96 overflow-hidden cursor-pointer nav-link" data-target="shop">
+                        <img src="https://images.unsplash.com/photo-1599643477874-5c866f5c09d5?q=80&w=600&auto=format&fit=crop" alt="Jewelry Boxes" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition duration-300"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-6">
+                            <h4 class="text-white font-serif text-2xl mb-2">Luxury Jewelry Boxes</h4>
+                            <span class="text-brand-gold uppercase text-xs tracking-widest opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0">Explore <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                    <!-- Category 2 -->
+                    <div class="group relative h-96 overflow-hidden cursor-pointer nav-link" data-target="shop">
+                        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=600&auto=format&fit=crop" alt="Gift Boxes" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition duration-300"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-6">
+                            <h4 class="text-white font-serif text-2xl mb-2">Decorative Gifts</h4>
+                            <span class="text-brand-gold uppercase text-xs tracking-widest opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0">Explore <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                    <!-- Category 3 -->
+                    <div class="group relative h-96 overflow-hidden cursor-pointer nav-link" data-target="shop">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600&auto=format&fit=crop" alt="Wedding Gifts" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition duration-300"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-6">
+                            <h4 class="text-white font-serif text-2xl mb-2">Wedding Trousseau</h4>
+                            <span class="text-brand-gold uppercase text-xs tracking-widest opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0">Explore <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                    <!-- Category 4 -->
+                    <div class="group relative h-96 overflow-hidden cursor-pointer nav-link" data-target="shop">
+                        <img src="https://images.unsplash.com/photo-1615800098779-1be32e7122e2?q=80&w=600&auto=format&fit=crop" alt="Home Decor" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition duration-300"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-6">
+                            <h4 class="text-white font-serif text-2xl mb-2">Decoupage Art</h4>
+                            <span class="text-brand-gold uppercase text-xs tracking-widest opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0">Explore <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Sellers Section -->
+            <div class="bg-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-end mb-10">
+                        <div>
+                            <h3 class="font-serif text-3xl md:text-4xl mb-2">Iconic Creations</h3>
+                            <p class="text-brand-gray">Our most loved handcrafted masterpieces.</p>
+                        </div>
+                        <a href="#" class="nav-link hidden md:block text-brand-dark border-b border-brand-dark pb-1 uppercase text-sm tracking-wider hover:text-brand-gold hover:border-brand-gold transition duration-300" data-target="shop">View All</a>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                        <!-- Product 1 -->
+                        <div class="group">
+                            <div class="relative overflow-hidden mb-4 bg-brand-ivory aspect-square flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=600&auto=format&fit=crop" alt="The Rosewood Keepsake" class="object-cover h-full w-full">
+                                <!-- Hover Actions -->
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition duration-300 ease-in-out flex gap-2">
+                                    <button class="flex-1 bg-white text-brand-dark py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-white transition shadow-lg" onclick="alert('Added to Cart!')">Quick Add</button>
+                                </div>
+                                <button class="absolute top-4 right-4 text-brand-gray hover:text-brand-gold bg-white p-2 rounded-full shadow-sm opacity-0 group-hover:opacity-100 transition"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="text-center cursor-pointer nav-link" data-target="product">
+                                <div class="text-brand-gold text-xs mb-1">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <h4 class="font-serif text-lg text-brand-dark mb-1">The Rosewood Keepsake Box</h4>
+                                <p class="text-brand-gray text-sm mb-2 italic">A timeless vessel for your dearest memories.</p>
+                                <p class="text-brand-dark font-medium">$145.00</p>
+                            </div>
+                        </div>
+                        <!-- Product 2 -->
+                        <div class="group">
+                            <div class="relative overflow-hidden mb-4 bg-brand-ivory aspect-square flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1599643478524-fb66f97a55ed?q=80&w=600&auto=format&fit=crop" alt="Ivory Pearl Organizer" class="object-cover h-full w-full">
+                                <div class="absolute top-4 left-4 bg-brand-blush text-brand-dark text-[10px] font-bold px-2 py-1 uppercase tracking-widest">Bestseller</div>
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition duration-300 ease-in-out flex gap-2">
+                                    <button class="flex-1 bg-white text-brand-dark py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-white transition shadow-lg" onclick="alert('Added to Cart!')">Quick Add</button>
+                                </div>
+                                <button class="absolute top-4 right-4 text-brand-gray hover:text-brand-gold bg-white p-2 rounded-full shadow-sm opacity-0 group-hover:opacity-100 transition"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="text-center cursor-pointer nav-link" data-target="product">
+                                <div class="text-brand-gold text-xs mb-1">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <h4 class="font-serif text-lg text-brand-dark mb-1">Ivory Pearl Jewelry Organizer</h4>
+                                <p class="text-brand-gray text-sm mb-2 italic">Elegance meets everyday functionality.</p>
+                                <p class="text-brand-dark font-medium">$185.00</p>
+                            </div>
+                        </div>
+                        <!-- Product 3 -->
+                        <div class="group hidden lg:block">
+                            <div class="relative overflow-hidden mb-4 bg-brand-ivory aspect-square flex items-center justify-center">
+                                <img src="https://images.unsplash.com/photo-1615800098779-1be32e7122e2?q=80&w=600&auto=format&fit=crop" alt="Champagne Decoupage Tray" class="object-cover h-full w-full">
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition duration-300 ease-in-out flex gap-2">
+                                    <button class="flex-1 bg-white text-brand-dark py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-white transition shadow-lg" onclick="alert('Added to Cart!')">Quick Add</button>
+                                </div>
+                                <button class="absolute top-4 right-4 text-brand-gray hover:text-brand-gold bg-white p-2 rounded-full shadow-sm opacity-0 group-hover:opacity-100 transition"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="text-center cursor-pointer nav-link" data-target="product">
+                                <div class="text-brand-gold text-xs mb-1">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <h4 class="font-serif text-lg text-brand-dark mb-1">Champagne Decoupage Tray</h4>
+                                <p class="text-brand-gray text-sm mb-2 italic">A statement piece for the sophisticated home.</p>
+                                <p class="text-brand-dark font-medium">$95.00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center md:hidden">
+                        <button class="nav-link bg-brand-dark text-white px-8 py-3 uppercase tracking-widest text-sm" data-target="shop">View All Creations</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why MiBasky (Split Layout) -->
+            <div class="flex flex-col lg:flex-row w-full bg-brand-beige">
+                <div class="lg:w-1/2 p-10 lg:p-20 flex flex-col justify-center">
+                    <span class="text-brand-gold uppercase tracking-[0.2em] text-sm font-bold mb-4 block">The Art of Gifting</span>
+                    <h3 class="font-serif text-3xl md:text-5xl mb-6 text-brand-dark leading-tight">Every creation begins with craftsmanship and ends with emotion.</h3>
+                    <p class="text-brand-dark/70 mb-10 leading-relaxed text-lg">
+                        At MiBasky, each piece is handmade with meticulous care, designed to bring beauty, meaning, and timeless elegance into your life. We don't just make boxes; we craft heirlooms.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-hands text-2xl text-brand-gold mt-1 mr-4"></i>
+                            <div>
+                                <h5 class="font-serif text-lg font-bold">Handcrafted</h5>
+                                <p class="text-sm text-brand-gray mt-1">Made by master artisans.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-gem text-2xl text-brand-gold mt-1 mr-4"></i>
+                            <div>
+                                <h5 class="font-serif text-lg font-bold">Unique</h5>
+                                <p class="text-sm text-brand-gray mt-1">No two pieces are alike.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-pen-fancy text-2xl text-brand-gold mt-1 mr-4"></i>
+                            <div>
+                                <h5 class="font-serif text-lg font-bold">Customizable</h5>
+                                <p class="text-sm text-brand-gray mt-1">Personalized for you.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-gift text-2xl text-brand-gold mt-1 mr-4"></i>
+                            <div>
+                                <h5 class="font-serif text-lg font-bold">Gift-Ready</h5>
+                                <p class="text-sm text-brand-gray mt-1">Wrapped in luxury.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 min-h-[500px] bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1584061448881-8178e20233ea?q=80&w=1000&auto=format&fit=crop');">
+                </div>
+            </div>
+
+            <!-- Customization Steps -->
+            <div class="py-20 bg-brand-ivory text-center">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h3 class="font-serif text-3xl md:text-4xl mb-4">Make It Uniquely Yours</h3>
+                    <p class="text-brand-gray max-w-2xl mx-auto mb-16">Personalize your chosen piece with initials, dates, or bespoke color palettes. A beautiful way to commemorate life's special moments.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 relative">
+                        <!-- Connecting Line -->
+                        <div class="hidden md:block absolute top-1/3 left-10 right-10 h-0.5 bg-brand-gold/20 -z-10"></div>
+                        
+                        <div class="bg-white p-8 rounded-lg shadow-sm border border-brand-beige relative z-10">
+                            <div class="w-16 h-16 bg-brand-blush rounded-full flex items-center justify-center mx-auto mb-4 text-brand-gold font-serif text-2xl">1</div>
+                            <h5 class="font-bold text-lg mb-2">Choose Product</h5>
+                            <p class="text-sm text-brand-gray">Select from our luxury base designs.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-sm border border-brand-beige relative z-10">
+                            <div class="w-16 h-16 bg-brand-blush rounded-full flex items-center justify-center mx-auto mb-4 text-brand-gold font-serif text-2xl">2</div>
+                            <h5 class="font-bold text-lg mb-2">Select Design</h5>
+                            <p class="text-sm text-brand-gray">Pick colors, patterns, and materials.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-sm border border-brand-beige relative z-10">
+                            <div class="w-16 h-16 bg-brand-blush rounded-full flex items-center justify-center mx-auto mb-4 text-brand-gold font-serif text-2xl">3</div>
+                            <h5 class="font-bold text-lg mb-2">Add Customization</h5>
+                            <p class="text-sm text-brand-gray">Engrave names, dates, or messages.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-sm border border-brand-beige relative z-10">
+                            <div class="w-16 h-16 bg-brand-blush rounded-full flex items-center justify-center mx-auto mb-4 text-brand-gold font-serif text-2xl">4</div>
+                            <h5 class="font-bold text-lg mb-2">Receive Creation</h5>
+                            <p class="text-sm text-brand-gray">Delivered in premium packaging.</p>
+                        </div>
+                    </div>
+                    <button class="nav-link bg-brand-dark hover:bg-brand-gold text-white px-10 py-4 uppercase tracking-widest text-sm transition-all duration-300" data-target="custom">Design Your Own Piece</button>
+                </div>
+            </div>
+
+            <!-- Social Proof / Testimonials -->
+            <div class="py-20 bg-brand-dark text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <i class="fas fa-quote-right text-4xl text-brand-gold mb-4 opacity-50"></i>
+                        <h3 class="font-serif text-3xl md:text-4xl">Words From Our Circle</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white/5 p-8 border border-white/10 hover:bg-white/10 transition duration-300">
+                            <div class="text-brand-gold text-sm mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="italic mb-6 font-light leading-relaxed">"I ordered a customized jewelry box for my sister's wedding. The craftsmanship is beyond words. It arrived beautifully packaged and brought her to tears. A true heirloom."</p>
+                            <p class="font-bold uppercase tracking-wider text-sm text-brand-gold-light">— Elena R.</p>
+                        </div>
+                        <div class="bg-white/5 p-8 border border-white/10 hover:bg-white/10 transition duration-300">
+                            <div class="text-brand-gold text-sm mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="italic mb-6 font-light leading-relaxed">"The decoupage art piece I received is the highlight of my living room. The attention to detail and the quality of materials are exceptional. Worth every penny."</p>
+                            <p class="font-bold uppercase tracking-wider text-sm text-brand-gold-light">— Sarah W.</p>
+                        </div>
+                        <div class="bg-white/5 p-8 border border-white/10 hover:bg-white/10 transition duration-300">
+                            <div class="text-brand-gold text-sm mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="italic mb-6 font-light leading-relaxed">"MiBasky’s customer service is as premium as their products. They guided me through the customization process perfectly. The final gift box was simply breathtaking."</p>
+                            <p class="font-bold uppercase tracking-wider text-sm text-brand-gold-light">— James T.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Capture -->
+            <div class="py-24 bg-brand-blush text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-brand-gold rounded-full mix-blend-multiply filter blur-3xl opacity-10 -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 right-0 w-64 h-64 bg-brand-gold rounded-full mix-blend-multiply filter blur-3xl opacity-10 translate-x-1/2 translate-y-1/2"></div>
+                
+                <div class="max-w-2xl mx-auto px-4 relative z-10">
+                    <h3 class="font-serif text-3xl md:text-4xl mb-4 text-brand-dark">Join the MiBasky Circle</h3>
+                    <p class="text-brand-gray mb-8">Receive exclusive early access to new handcrafted collections, behind-the-scenes stories, and special offers.</p>
+                    <form class="flex flex-col sm:flex-row gap-2" onsubmit="event.preventDefault(); alert('Welcome to the MiBasky Circle!');">
+                        <input type="email" placeholder="Your Email Address" required class="flex-1 px-6 py-4 bg-white border border-brand-beige focus:outline-none focus:border-brand-gold font-light">
+                        <button type="submit" class="bg-brand-dark text-white px-8 py-4 uppercase tracking-widest text-sm hover:bg-brand-gold transition duration-300">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             PAGE 2: SHOP PAGE
+        =============================================== -->
+        <section id="shop" class="page-section bg-brand-ivory py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Shop Header -->
+                <div class="text-center mb-12 animate-fade-in">
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-4">The Collection</h2>
+                    <p class="text-brand-gray">Explore our handcrafted luxury pieces.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-10">
+                    <!-- Sidebar Filters -->
+                    <div class="w-full lg:w-1/4">
+                        <div class="sticky top-28 bg-white p-6 border border-brand-beige rounded-sm">
+                            <h4 class="font-serif text-xl mb-6 border-b pb-2">Filter By</h4>
+                            
+                            <!-- Category Filter -->
+                            <div class="mb-6">
+                                <h5 class="font-bold text-sm uppercase tracking-wider mb-3">Category</h5>
+                                <div class="space-y-2">
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox text-brand-gold accent-brand-gold"><span class="text-brand-gray group-hover:text-brand-dark transition">Jewelry Boxes</span></label>
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox text-brand-gold accent-brand-gold"><span class="text-brand-gray group-hover:text-brand-dark transition">Decorative Gifts</span></label>
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox text-brand-gold accent-brand-gold"><span class="text-brand-gray group-hover:text-brand-dark transition">Wedding Gifts</span></label>
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox text-brand-gold accent-brand-gold"><span class="text-brand-gray group-hover:text-brand-dark transition">Decoupage Art</span></label>
+                                </div>
+                            </div>
+                            
+                            <!-- Price Filter -->
+                            <div class="mb-6">
+                                <h5 class="font-bold text-sm uppercase tracking-wider mb-3">Price</h5>
+                                <div class="space-y-2">
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox accent-brand-gold"><span class="text-brand-gray group-hover:text-brand-dark transition">Under $100</span></label>
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox accent-brand-gold"><span class="text-brand-gray group-hover:text-brand-dark transition">$100 - $200</span></label>
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox accent-brand-gold"><span class="text-brand-gray group-hover:text-brand-dark transition">Over $200</span></label>
+                                </div>
+                            </div>
+
+                            <!-- Customization Filter -->
+                            <div>
+                                <h5 class="font-bold text-sm uppercase tracking-wider mb-3">Availability</h5>
+                                <div class="space-y-2">
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox accent-brand-gold" checked><span class="text-brand-gray group-hover:text-brand-dark transition">Ready to Ship</span></label>
+                                    <label class="flex items-center space-x-2 cursor-pointer group"><input type="checkbox" class="form-checkbox accent-brand-gold"><span class="text-brand-gray group-hover:text-brand-dark transition">Customizable</span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Grid -->
+                    <div class="w-full lg:w-3/4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- Repeated Product Cards for Shop... -->
+                        <!-- Product -->
+                        <div class="group">
+                            <div class="relative overflow-hidden mb-4 bg-white aspect-square border border-brand-beige">
+                                <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=600&auto=format&fit=crop" class="object-cover h-full w-full">
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition duration-300 ease-in-out">
+                                    <button class="w-full bg-white text-brand-dark py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-white transition shadow-lg" onclick="alert('Quick Add!')">Quick Add</button>
+                                </div>
+                            </div>
+                            <div class="text-center cursor-pointer nav-link" data-target="product">
+                                <h4 class="font-serif text-lg text-brand-dark">The Rosewood Keepsake</h4>
+                                <p class="text-brand-dark font-medium mt-1">$145.00</p>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="group">
+                            <div class="relative overflow-hidden mb-4 bg-white aspect-square border border-brand-beige">
+                                <img src="https://images.unsplash.com/photo-1599643478524-fb66f97a55ed?q=80&w=600&auto=format&fit=crop" class="object-cover h-full w-full">
+                                <div class="absolute top-4 left-4 bg-brand-blush text-[10px] font-bold px-2 py-1 uppercase tracking-widest">Customizable</div>
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition duration-300 ease-in-out">
+                                    <button class="w-full bg-white text-brand-dark py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-white transition shadow-lg" onclick="alert('Quick Add!')">Quick Add</button>
+                                </div>
+                            </div>
+                            <div class="text-center cursor-pointer nav-link" data-target="product">
+                                <h4 class="font-serif text-lg text-brand-dark">Ivory Pearl Organizer</h4>
+                                <p class="text-brand-dark font-medium mt-1">$185.00</p>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="group">
+                            <div class="relative overflow-hidden mb-4 bg-white aspect-square border border-brand-beige">
+                                <img src="https://images.unsplash.com/photo-1615800098779-1be32e7122e2?q=80&w=600&auto=format&fit=crop" class="object-cover h-full w-full">
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition duration-300 ease-in-out">
+                                    <button class="w-full bg-white text-brand-dark py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-white transition shadow-lg" onclick="alert('Quick Add!')">Quick Add</button>
+                                </div>
+                            </div>
+                            <div class="text-center cursor-pointer nav-link" data-target="product">
+                                <h4 class="font-serif text-lg text-brand-dark">Champagne Decoupage Tray</h4>
+                                <p class="text-brand-dark font-medium mt-1">$95.00</p>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="group">
+                            <div class="relative overflow-hidden mb-4 bg-white aspect-square border border-brand-beige">
+                                <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=600&auto=format&fit=crop" class="object-cover h-full w-full">
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition duration-300 ease-in-out">
+                                    <button class="w-full bg-white text-brand-dark py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-white transition shadow-lg" onclick="alert('Quick Add!')">Quick Add</button>
+                                </div>
+                            </div>
+                            <div class="text-center cursor-pointer nav-link" data-target="product">
+                                <h4 class="font-serif text-lg text-brand-dark">Gold Embellished Gift Box</h4>
+                                <p class="text-brand-dark font-medium mt-1">$75.00</p>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="group">
+                            <div class="relative overflow-hidden mb-4 bg-white aspect-square border border-brand-beige">
+                                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600&auto=format&fit=crop" class="object-cover h-full w-full">
+                                <div class="absolute top-4 left-4 bg-brand-gold text-white text-[10px] font-bold px-2 py-1 uppercase tracking-widest">Limited</div>
+                                <div class="absolute bottom-0 left-0 w-full p-4 transform translate-y-full group-hover:translate-y-0 transition duration-300 ease-in-out">
+                                    <button class="w-full bg-white text-brand-dark py-3 text-sm font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-white transition shadow-lg" onclick="alert('Quick Add!')">Quick Add</button>
+                                </div>
+                            </div>
+                            <div class="text-center cursor-pointer nav-link" data-target="product">
+                                <h4 class="font-serif text-lg text-brand-dark">The Bridal Trousseau</h4>
+                                <p class="text-brand-dark font-medium mt-1">$350.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             PAGE 3: PRODUCT PAGE
+        =============================================== -->
+        <section id="product" class="page-section bg-white py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Breadcrumbs -->
+                <nav class="text-sm text-brand-gray mb-8">
+                    <a href="#" class="hover:text-brand-gold nav-link" data-target="home">Home</a> / 
+                    <a href="#" class="hover:text-brand-gold nav-link" data-target="shop">Shop</a> / 
+                    <span class="text-brand-dark">Ivory Pearl Jewelry Organizer</span>
+                </nav>
+
+                <div class="flex flex-col lg:flex-row gap-12 mb-20">
+                    <!-- Image Gallery -->
+                    <div class="lg:w-1/2 flex flex-col gap-4">
+                        <div class="w-full aspect-square bg-brand-ivory overflow-hidden border border-brand-beige cursor-zoom-in">
+                            <img src="https://images.unsplash.com/photo-1599643478524-fb66f97a55ed?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Product Image">
+                        </div>
+                        <div class="flex gap-4">
+                            <img src="https://images.unsplash.com/photo-1599643478524-fb66f97a55ed?q=80&w=200&auto=format&fit=crop" class="w-24 h-24 object-cover border-2 border-brand-gold cursor-pointer opacity-100">
+                            <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=200&auto=format&fit=crop" class="w-24 h-24 object-cover border border-brand-beige cursor-pointer opacity-60 hover:opacity-100">
+                            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=200&auto=format&fit=crop" class="w-24 h-24 object-cover border border-brand-beige cursor-pointer opacity-60 hover:opacity-100">
+                        </div>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="lg:w-1/2 flex flex-col justify-center">
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="font-serif text-3xl md:text-4xl text-brand-dark">Ivory Pearl Jewelry Organizer</h2>
+                                <button class="text-2xl text-brand-gray hover:text-brand-gold"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <p class="text-2xl text-brand-dark font-medium">$185.00</p>
+                                <div class="text-brand-gold text-sm flex items-center">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span class="text-brand-gray ml-2 text-xs uppercase tracking-widest">(24 Reviews)</span>
+                                </div>
+                            </div>
+                            <!-- Emotional Hook -->
+                            <p class="text-brand-gray leading-relaxed mb-6 italic">
+                                "A sanctuary for your most treasured pieces. Hand-painted in an elegant ivory finish with delicate pearl embellishments, this organizer is designed not just to store, but to showcase your cherished jewelry."
+                            </p>
+                        </div>
+
+                        <!-- Urgency -->
+                        <div class="bg-brand-blush text-brand-dark text-sm p-3 mb-6 border border-rose-200 flex items-center">
+                            <i class="fas fa-hourglass-half text-brand-gold mr-3"></i> 
+                            <strong>Limited Availability:</strong> Only 2 pieces left before the next 4-week crafting cycle.
+                        </div>
+
+                        <hr class="border-brand-beige mb-6">
+
+                        <!-- Customization Selector -->
+                        <div class="mb-6 space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold uppercase tracking-wider mb-2">Color Palette</label>
+                                <div class="flex gap-3">
+                                    <button class="w-8 h-8 rounded-full bg-[#fffff0] border-2 border-brand-gold shadow-sm"></button>
+                                    <button class="w-8 h-8 rounded-full bg-[#FADADD] border border-gray-300 shadow-sm"></button>
+                                    <button class="w-8 h-8 rounded-full bg-[#D4AF37] border border-gray-300 shadow-sm"></button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold uppercase tracking-wider mb-2">Engraving / Personalization (+$15)</label>
+                                <input type="text" placeholder="Enter initials or name (Max 12 chars)" class="w-full border border-brand-beige p-3 text-sm focus:outline-none focus:border-brand-gold">
+                            </div>
+                        </div>
+
+                        <!-- Action Area -->
+                        <div class="flex items-center gap-4 mb-8">
+                            <!-- Quantity -->
+                            <div class="flex border border-brand-beige h-12 w-32">
+                                <button class="w-10 flex items-center justify-center text-brand-gray hover:text-brand-dark">-</button>
+                                <input type="number" value="1" min="1" class="w-full text-center focus:outline-none text-brand-dark font-medium">
+                                <button class="w-10 flex items-center justify-center text-brand-gray hover:text-brand-dark">+</button>
+                            </div>
+                            <!-- Add to cart -->
+                            <button class="flex-1 bg-brand-dark hover:bg-brand-gold text-white h-12 uppercase tracking-widest text-sm font-bold transition duration-300 shadow-lg" onclick="alert('Added to Cart!')">
+                                Add to Cart
+                            </button>
+                        </div>
+                        
+                        <button class="w-full bg-brand-gold hover:bg-[#B5952F] text-white h-12 uppercase tracking-widest text-sm font-bold transition duration-300 mb-6 shadow-md" onclick="alert('Proceeding to Checkout!')">
+                            Buy It Now
+                        </button>
+
+                        <!-- Trust Badges -->
+                        <div class="grid grid-cols-2 gap-4 text-xs uppercase tracking-wider text-brand-gray border-t border-brand-beige pt-6">
+                            <div class="flex items-center"><i class="fas fa-box-open text-brand-gold mr-2 text-lg"></i> Secure Packaging</div>
+                            <div class="flex items-center"><i class="fas fa-truck text-brand-gold mr-2 text-lg"></i> Worldwide Delivery</div>
+                            <div class="flex items-center"><i class="fas fa-undo text-brand-gold mr-2 text-lg"></i> 14-Day Returns</div>
+                            <div class="flex items-center"><i class="fas fa-lock text-brand-gold mr-2 text-lg"></i> Secure Checkout</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story / Description Section -->
+                <div class="mb-20">
+                    <div class="flex border-b border-brand-beige mb-8">
+                        <button class="py-3 px-6 border-b-2 border-brand-gold text-brand-dark font-bold uppercase tracking-wider text-sm">The Craftsmanship</button>
+                        <button class="py-3 px-6 border-b-2 border-transparent text-brand-gray hover:text-brand-dark uppercase tracking-wider text-sm">Dimensions</button>
+                        <button class="py-3 px-6 border-b-2 border-transparent text-brand-gray hover:text-brand-dark uppercase tracking-wider text-sm">Reviews (24)</button>
+                    </div>
+                    <div class="prose max-w-none text-brand-gray font-light leading-relaxed">
+                        <p class="mb-4">Every Ivory Pearl Jewelry Organizer takes our artisans approximately 18 hours to create. It begins with selecting premium sustainable wood, which is then sanded to perfection. The ivory base is applied in three distinct layers to ensure a rich, flawless finish.</p>
+                        <p>Finally, the decoupage art and pearl embellishments are meticulously placed by hand, making sure that your piece is truly one-of-a-kind. The interior is lined with plush blush pink velvet to protect your jewelry from scratches and tarnish.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             PAGE 4: CUSTOM ORDER PAGE
+        =============================================== -->
+        <section id="custom" class="page-section bg-brand-ivory py-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-fade-in">
+                    <span class="text-brand-gold uppercase tracking-[0.2em] text-xs font-bold mb-2 block">Bespoke Services</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-4">Design Your Masterpiece</h2>
+                    <p class="text-brand-gray">Work with our artisans to create a completely custom handmade gift.</p>
+                </div>
+
+                <div class="bg-white p-8 md:p-12 shadow-sm border border-brand-beige">
+                    <form onsubmit="event.preventDefault(); alert('Custom order request submitted! Our artisan will contact you within 24 hours.');" class="space-y-8">
+                        
+                        <!-- Step 1 -->
+                        <div>
+                            <h4 class="font-serif text-2xl mb-4 border-b border-brand-beige pb-2"><span class="text-brand-gold">01.</span> Base Creation</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <label class="border border-brand-beige p-4 text-center cursor-pointer hover:border-brand-gold transition group relative">
+                                    <input type="radio" name="base" class="absolute top-2 right-2 accent-brand-gold">
+                                    <i class="fas fa-ring text-3xl text-brand-gray group-hover:text-brand-gold mb-2 block transition"></i>
+                                    <span class="text-sm font-bold uppercase">Jewelry Box</span>
+                                </label>
+                                <label class="border border-brand-gold p-4 text-center cursor-pointer bg-brand-blush transition group relative">
+                                    <input type="radio" name="base" class="absolute top-2 right-2 accent-brand-gold" checked>
+                                    <i class="fas fa-gift text-3xl text-brand-gold mb-2 block transition"></i>
+                                    <span class="text-sm font-bold uppercase">Memory Chest</span>
+                                </label>
+                                <label class="border border-brand-beige p-4 text-center cursor-pointer hover:border-brand-gold transition group relative">
+                                    <input type="radio" name="base" class="absolute top-2 right-2 accent-brand-gold">
+                                    <i class="fas fa-palette text-3xl text-brand-gray group-hover:text-brand-gold mb-2 block transition"></i>
+                                    <span class="text-sm font-bold uppercase">Decoupage Tray</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div>
+                            <h4 class="font-serif text-2xl mb-4 border-b border-brand-beige pb-2"><span class="text-brand-gold">02.</span> Aesthetic & Colors</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold uppercase tracking-wider mb-2">Primary Color</label>
+                                    <select class="w-full border border-brand-beige p-3 text-sm focus:outline-none focus:border-brand-gold bg-white">
+                                        <option>Classic Ivory</option>
+                                        <option>Champagne Gold</option>
+                                        <option>Blush Pink</option>
+                                        <option>Midnight Blue</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold uppercase tracking-wider mb-2">Design Style</label>
+                                    <select class="w-full border border-brand-beige p-3 text-sm focus:outline-none focus:border-brand-gold bg-white">
+                                        <option>Minimalist Elegant</option>
+                                        <option>Vintage Floral Decoupage</option>
+                                        <option>Royal Gold Accent</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div>
+                            <h4 class="font-serif text-2xl mb-4 border-b border-brand-beige pb-2"><span class="text-brand-gold">03.</span> Personal Touches</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold uppercase tracking-wider mb-2">Name or Monogram</label>
+                                    <input type="text" placeholder="e.g., A & E or Eleanor" class="w-full border border-brand-beige p-3 text-sm focus:outline-none focus:border-brand-gold">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold uppercase tracking-wider mb-2">Special Request / Story</label>
+                                    <textarea rows="4" placeholder="Tell us about the occasion and any specific details you want..." class="w-full border border-brand-beige p-3 text-sm focus:outline-none focus:border-brand-gold"></textarea>
+                                    <p class="text-xs text-brand-gray mt-1 italic">Sharing the story behind the gift helps our artisans imbue emotion into the piece.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="pt-6">
+                            <button type="submit" class="w-full bg-brand-dark hover:bg-brand-gold text-white py-4 uppercase tracking-widest font-bold transition duration-300 shadow-lg text-sm">
+                                Request Custom Creation Quote
+                            </button>
+                            <p class="text-center text-xs text-brand-gray mt-4"><i class="fas fa-lock mr-1"></i> No payment required until the design is approved.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             PAGE 5: ABOUT PAGE
+        =============================================== -->
+        <section id="about" class="page-section bg-white">
+            <!-- About Hero -->
+            <div class="relative h-[60vh] flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=2000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-80" alt="Workshop">
+                <div class="absolute inset-0 bg-brand-dark/50"></div>
+                <div class="relative z-10 text-center px-4 animate-fade-in text-white">
+                    <h2 class="font-serif text-4xl md:text-6xl mb-4">Crafted by Hand,<br>Inspired by Beauty</h2>
+                    <div class="h-1 w-20 bg-brand-gold mx-auto"></div>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=800&auto=format&fit=crop" class="w-full shadow-xl" alt="Crafting process">
+                    </div>
+                    <div class="md:w-1/2">
+                        <span class="text-brand-gold uppercase tracking-[0.2em] text-sm font-bold mb-4 block">Our Origin</span>
+                        <h3 class="font-serif text-3xl md:text-4xl text-brand-dark mb-6">A Passion for Timeless Art</h3>
+                        <p class="text-brand-gray mb-4 leading-relaxed font-light">
+                            MiBasky was born from a simple belief: the objects we keep our most precious memories in should be as beautiful as the memories themselves. In a world of mass production, we chose the slower, more intentional path of handmade artistry.
+                        </p>
+                        <p class="text-brand-gray mb-6 leading-relaxed font-light">
+                            Every box, tray, and decorative piece is crafted in our boutique atelier. We blend traditional decoupage techniques with modern luxury aesthetics, pouring hours of attention, patience, and love into every creation. When you hold a MiBasky piece, you feel the emotion of the artisan.
+                        </p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Signature_of_John_Hancock.svg" class="h-12 opacity-50 filter grayscale" alt="Signature">
+                        <p class="text-xs uppercase tracking-widest mt-2 font-bold text-brand-dark">Founder & Lead Artisan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             PAGE 6: CONTACT PAGE
+        =============================================== -->
+        <section id="contact" class="page-section bg-brand-beige py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-fade-in">
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-4">Get in Touch</h2>
+                    <p class="text-brand-gray">We are here to assist with custom orders, shipping inquiries, or styling advice.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <!-- Contact Form -->
+                    <div class="lg:w-1/2 bg-white p-8 md:p-12 shadow-sm border border-brand-gold/20">
+                        <h4 class="font-serif text-2xl mb-6">Send a Message</h4>
+                        <form onsubmit="event.preventDefault(); alert('Message Sent!');" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-bold uppercase tracking-wider mb-2 text-brand-dark">Name</label>
+                                <input type="text" class="w-full border-b border-brand-beige py-2 focus:outline-none focus:border-brand-gold bg-transparent transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold uppercase tracking-wider mb-2 text-brand-dark">Email</label>
+                                <input type="email" class="w-full border-b border-brand-beige py-2 focus:outline-none focus:border-brand-gold bg-transparent transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold uppercase tracking-wider mb-2 text-brand-dark">Message</label>
+                                <textarea rows="4" class="w-full border-b border-brand-beige py-2 focus:outline-none focus:border-brand-gold bg-transparent transition resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="bg-brand-dark hover:bg-brand-gold text-white px-8 py-3 uppercase tracking-widest text-sm font-bold transition duration-300">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Info & FAQ -->
+                    <div class="lg:w-1/2 flex flex-col justify-between">
+                        <div class="grid grid-cols-2 gap-6 mb-10">
+                            <div class="bg-white p-6 border border-brand-gold/10 text-center flex flex-col items-center justify-center cursor-pointer hover:shadow-md transition">
+                                <i class="fab fa-whatsapp text-3xl text-green-500 mb-3"></i>
+                                <h5 class="font-bold text-sm uppercase tracking-wider mb-1">WhatsApp Us</h5>
+                                <p class="text-xs text-brand-gray">+33 1 23 45 67 89</p>
+                            </div>
+                            <div class="bg-white p-6 border border-brand-gold/10 text-center flex flex-col items-center justify-center cursor-pointer hover:shadow-md transition">
+                                <i class="fab fa-instagram text-3xl text-pink-600 mb-3"></i>
+                                <h5 class="font-bold text-sm uppercase tracking-wider mb-1">Instagram</h5>
+                                <p class="text-xs text-brand-gray">@MiBasky_Atelier</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Accordion -->
+                        <div>
+                            <h4 class="font-serif text-2xl mb-6">Frequently Asked Questions</h4>
+                            <div class="space-y-4">
+                                <div class="border-b border-brand-gold/20 pb-4">
+                                    <button class="w-full text-left font-bold flex justify-between items-center text-brand-dark faq-toggle">
+                                        How long do custom orders take?
+                                        <i class="fas fa-plus text-brand-gold text-sm transition-transform"></i>
+                                    </button>
+                                    <div class="hidden text-sm text-brand-gray mt-2 font-light leading-relaxed faq-content">
+                                        Custom creations typically take 2-4 weeks to craft by hand, depending on the complexity of the design, plus shipping time.
+                                    </div>
+                                </div>
+                                <div class="border-b border-brand-gold/20 pb-4">
+                                    <button class="w-full text-left font-bold flex justify-between items-center text-brand-dark faq-toggle">
+                                        Do you ship internationally?
+                                        <i class="fas fa-plus text-brand-gold text-sm transition-transform"></i>
+                                    </button>
+                                    <div class="hidden text-sm text-brand-gray mt-2 font-light leading-relaxed faq-content">
+                                        Yes, we ship our luxury goods worldwide. All items are securely packaged to ensure they arrive in pristine condition.
+                                    </div>
+                                </div>
+                                <div class="border-b border-brand-gold/20 pb-4">
+                                    <button class="w-full text-left font-bold flex justify-between items-center text-brand-dark faq-toggle">
+                                        Can I return a customized item?
+                                        <i class="fas fa-plus text-brand-gold text-sm transition-transform"></i>
+                                    </button>
+                                    <div class="hidden text-sm text-brand-gray mt-2 font-light leading-relaxed faq-content">
+                                        Because customized items are personalized specifically for you, we cannot accept returns on these pieces unless they arrive damaged.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8 border-t-4 border-brand-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div>
+                    <h2 class="font-serif text-3xl font-bold tracking-wider mb-6">MiBasky<span class="text-brand-gold">.</span></h2>
+                    <p class="text-white/60 text-sm font-light leading-relaxed mb-6">
+                        Luxury handmade decorative pieces crafted to turn everyday moments into timeless memories. Elegance in every detail.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white/60 hover:text-brand-gold transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-white/60 hover:text-brand-gold transition"><i class="fab fa-pinterest text-xl"></i></a>
+                        <a href="#" class="text-white/60 hover:text-brand-gold transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-serif text-lg mb-6 text-brand-gold">Explore</h4>
+                    <ul class="space-y-3 text-sm text-white/70 font-light">
+                        <li><a href="#" class="hover:text-white transition nav-link" data-target="shop">Shop Collection</a></li>
+                        <li><a href="#" class="hover:text-white transition nav-link" data-target="custom">Custom Orders</a></li>
+                        <li><a href="#" class="hover:text-white transition nav-link" data-target="about">Our Story</a></li>
+                        <li><a href="#" class="hover:text-white transition">Inspiration Gallery</a></li>
+                    </ul>
+                </div>
+
+                <!-- Care -->
+                <div>
+                    <h4 class="font-serif text-lg mb-6 text-brand-gold">Customer Care</h4>
+                    <ul class="space-y-3 text-sm text-white/70 font-light">
+                        <li><a href="#" class="hover:text-white transition nav-link" data-target="contact">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Shipping & Delivery</a></li>
+                        <li><a href="#" class="hover:text-white transition">Returns Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Product Care</a></li>
+                    </ul>
+                </div>
+
+                <!-- Secure Payments -->
+                <div>
+                    <h4 class="font-serif text-lg mb-6 text-brand-gold">Secure Checkout</h4>
+                    <p class="text-white/60 text-sm font-light mb-4">We ensure secure payment with industry-standard encryption.</p>
+                    <div class="flex gap-2 text-2xl text-white/50">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-white/50">
+                <p>&copy; 2026 MiBasky Atelier. All Rights Reserved.</p>
+                <div class="space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA (Bottom) -->
+    <div class="fixed bottom-0 w-full z-40 bg-white border-t border-brand-beige flex md:hidden shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+        <button class="flex-1 py-4 text-brand-dark font-bold text-xs uppercase tracking-wider flex items-center justify-center nav-link" data-target="shop">
+            <i class="fas fa-store mr-2"></i> Shop
+        </button>
+        <div class="w-px bg-brand-beige"></div>
+        <button class="flex-1 py-4 bg-brand-dark text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center nav-link" data-target="custom">
+            <i class="fas fa-pen-fancy mr-2"></i> Customize
+        </button>
+    </div>
+
+    <!-- Exit Intent Modal (Simulated) -->
+    <div id="exit-modal" class="fixed inset-0 z-[100] bg-brand-dark/80 backdrop-blur-sm hidden flex items-center justify-center px-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-brand-ivory max-w-lg w-full p-8 md:p-12 text-center relative border border-brand-gold">
+            <button onclick="closeExitModal()" class="absolute top-4 right-4 text-brand-gray hover:text-brand-dark text-xl"><i class="fas fa-times"></i></button>
+            <i class="fas fa-gift text-4xl text-brand-gold mb-4"></i>
+            <h3 class="font-serif text-3xl mb-2 text-brand-dark">Wait, Don't Leave Without Your Gift!</h3>
+            <p class="text-brand-gray mb-6 text-sm">Unlock <strong class="text-brand-dark">10% OFF</strong> your first handcrafted creation. Enter your email below to receive your exclusive promo code.</p>
+            <form onsubmit="event.preventDefault(); alert('Discount Code: LUXURY10 sent to your email!'); closeExitModal();" class="space-y-4">
+                <input type="email" placeholder="Email Address" required class="w-full border border-brand-beige p-3 text-center focus:outline-none focus:border-brand-gold">
+                <button type="submit" class="w-full bg-brand-dark hover:bg-brand-gold text-white py-3 uppercase tracking-widest font-bold text-sm transition">Claim My 10% Off</button>
+            </form>
+            <button onclick="closeExitModal()" class="mt-4 text-xs text-brand-gray underline hover:text-brand-dark">No thanks, I prefer paying full price</button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // SPA Navigation Logic
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.page-section');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Scroll to top
+        const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-target');
+                
+                // Hide all sections
+                sections.forEach(sec => sec.classList.remove('active'));
+                
+                // Show target section
+                document.getElementById(targetId).classList.add('active');
+                
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+                
+                scrollToTop();
+            });
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion Logic
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                content.classList.toggle('hidden');
+                if (content.classList.contains('hidden')) {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                } else {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                }
+            });
+        });
+
+        // Sticky Navbar Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.remove('top-8');
+                navbar.classList.add('top-0');
+            } else {
+                navbar.classList.add('top-8');
+                navbar.classList.remove('top-0');
+            }
+        });
+
+        // Exit Intent Modal Logic
+        let exitModalTriggered = false;
+        const exitModal = document.getElementById('exit-modal');
+        
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY < 0 && !exitModalTriggered) {
+                exitModalTriggered = true;
+                exitModal.classList.remove('hidden');
+                // Trigger fade in
+                setTimeout(() => {
+                    exitModal.classList.remove('opacity-0');
+                    exitModal.classList.add('opacity-100');
+                }, 10);
+            }
+        });
+
+        function closeExitModal() {
+            exitModal.classList.remove('opacity-100');
+            exitModal.classList.add('opacity-0');
+            setTimeout(() => {
+                exitModal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
